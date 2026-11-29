@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+target/
+build/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+application.properties
+
+# IDE files
+.vscode/
+.idea/
+.settings/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
