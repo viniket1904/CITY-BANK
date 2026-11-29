@@ -1,170 +1,184 @@
+
 # CITY-BANK – Online Banking Application
 
-**A Web-Based Banking Management System Using React.js, Spring Boot and MySQL**
+## 📌 Project Overview
 
-## 1. Introduction
+CITY-BANK is a web-based Online Banking Application developed to provide customers with a simple and convenient banking experience. The system allows customers to create accounts, log in, check their account balance, deposit and withdraw money, view transaction history, and manage their profile.
 
-CITY-BANK is a web-based online banking application designed to make basic banking operations easier, faster and more convenient. The application provides separate interfaces for customers and administrators.
+The application also provides an Admin Dashboard through which the administrator can manage customer accounts, search for customers, view customer details, update customer information, and activate or deactivate customer accounts.
 
-Customers can register, log in, view their account information, check their balance, deposit and withdraw money, view transaction history and update their profile details.
+The project is developed using React.js for the frontend, Java Spring Boot for the backend, and MySQL for database management.
 
-The administrator can manage customer information, search for accounts, view customer details, update account information and manage account status.
+---
 
-The application uses React.js for the frontend, Java Spring Boot for the backend and MySQL for database management.
+## 🎯 Project Objectives
 
-## 2. Project Objectives
+- To provide an easy-to-use online banking platform.
+- To reduce the need for customers to visit a bank branch for basic banking operations.
+- To provide account management facilities.
+- To allow customers to perform basic banking transactions online.
+- To provide administrators with customer management facilities.
+- To display basic bank information through a public dashboard.
+- To maintain customer and transaction information in a database.
 
-The main objectives of CITY-BANK are:
+---
 
-- To provide an easy-to-use online banking interface.
-- To simplify common banking operations.
-- To maintain customer and account information digitally.
-- To provide transaction management functionality.
-- To allow administrators to manage customer accounts.
-- To connect the frontend and backend through REST APIs.
-- To store and manage application data using MySQL.
+## ❗ Problem Statement
 
-## 3. Problem Statement
+Traditional banking systems often require customers to visit bank branches for basic banking activities such as checking balances, depositing money, withdrawing money, and accessing account information.
 
-Traditional banking operations often require customers to visit a bank branch for routine activities. This can involve waiting time and additional effort.
+These activities can consume time and create inconvenience for customers.
 
-Managing customer information and account activities manually can also make administration more difficult.
+Therefore, there is a need for an online banking system that provides essential banking services through a user-friendly web application.
 
-CITY-BANK aims to provide a web-based platform where customers can perform supported banking operations through an online interface, while administrators can manage customer records from a centralized dashboard.
+CITY-BANK aims to provide a digital platform where customers can access basic banking services and administrators can efficiently manage customer accounts.
 
-## 4. Proposed System
+---
 
-The proposed system is a web-based banking application with two main modules:
+## 💡 Proposed System
 
-**Customer Module:** Provides access to customer registration, login, account information, balance checking, deposits, withdrawals, transaction history and profile management.
+CITY-BANK provides an online banking platform with separate functionalities for public users, registered customers, and administrators.
 
-**Admin Module:** Provides administrative access to customer records, customer search, customer details, customer information updates and account status management.
+The system includes:
 
-The React.js frontend communicates with the Spring Boot backend through REST APIs. MySQL is used to store application data.
+- A public dashboard displaying bank information and total registered customers.
+- Customer registration and login.
+- Customer dashboard with account information.
+- Balance enquiry.
+- Money deposit and withdrawal.
+- Transaction history.
+- Customer profile management.
+- Admin login and dashboard.
+- Customer search and account management.
+- Customer account activation and deactivation.
 
-## 5. System Architecture
+---
 
-CITY-BANK follows a three-layer application structure.
+## ✨ Features
+
+### 1. Public Dashboard
+
+- Professional and responsive home dashboard.
+- Displays CITY-BANK introduction and banking information.
+- Shows the total number of registered customers.
+- Displays available banking services.
+- Provides navigation to customer login and account registration.
+
+### 2. Customer Module
+
+- New customer registration.
+- Customer login.
+- View personal profile.
+- Check account balance.
+- Deposit money.
+- Withdraw money.
+- View transaction history.
+- Access banking services through the customer dashboard.
+
+### 3. Admin Module
+
+- Admin login.
+- Admin dashboard.
+- View all registered customers.
+- Search customers using account number.
+- View customer details.
+- Update customer information.
+- Activate customer accounts.
+- Deactivate customer accounts.
+
+### 4. User Interface
+
+- Navy and Gold theme.
+- Responsive dashboard layouts.
+- Navigation bar.
+- Reusable components.
+- Consistent page styling.
+- Separate public, customer, and admin interfaces.
+
+---
+
+## 🏦 Main Modules
+
+| Module | Description |
+|---|---|
+| Public Dashboard | Displays bank information, services, and total customers |
+| Registration | Allows new customers to create an account |
+| Customer Login | Provides customer authentication |
+| Customer Dashboard | Displays customer account information and services |
+| Profile Management | Allows customers to view their profile |
+| Balance Enquiry | Displays the current account balance |
+| Deposit | Allows customers to deposit money |
+| Withdrawal | Allows customers to withdraw money |
+| Transaction History | Displays previous banking transactions |
+| Admin Login | Provides administrator access |
+| Admin Dashboard | Displays administrative functions |
+| Customer Management | Allows the admin to search, view, and update customers |
+| Account Status Management | Allows the admin to activate or deactivate accounts |
+
+---
+
+## 🛠️ Technologies Used
+
+### Frontend
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Bootstrap
+- Bootstrap Icons
+- Axios
+- React Router DOM
+- Vite
+
+### Backend
+- Java
+- Spring Boot
+- Spring Web
+- REST APIs
+- Maven
+
+### Database
+- MySQL
+
+### Development Tools
+- Visual Studio Code
+- Eclipse IDE
+- Git
+- GitHub
+- GitHub Desktop
+- Postman
+
+---
+
+## 🏗️ System Architecture
+
+CITY-BANK follows a three-layer architecture.
+
+1. **Presentation Layer:** React.js provides the user interface and handles user interactions.
+2. **Application Layer:** Java Spring Boot handles business logic and REST API requests.
+3. **Database Layer:** MySQL stores customer account details and transaction information.
+
+### Application Workflow
 
 ```text
-       CUSTOMER / ADMIN
-              |
-              |
-       REACT.JS FRONTEND
-              |
-              |
-          REST APIs
-              |
-              |
-       SPRING BOOT BACKEND
-              |
-              |
-        SPRING DATA JPA
-              |
-              |
-          MYSQL DATABASE
+        USER / ADMIN
+             |
+             v
+      REACT.JS FRONTEND
+             |
+             v
+       AXIOS / REST API
+             |
+             v
+     JAVA SPRING BOOT
+             |
+             v
+        MYSQL DATABASE
 ```
 
-### Architecture Components
+---
 
-**Presentation Layer**
-- Developed using React.js.
-- Displays application pages and forms.
-- Handles user interactions.
-- Communicates with the backend using Axios.
-
-**Application Layer**
-- Developed using Java and Spring Boot.
-- Handles application requests.
-- Implements banking operations and business logic.
-- Exposes REST API endpoints.
-
-**Database Layer**
-- Uses MySQL.
-- Stores customer, account and transaction-related information.
-- Supports data retrieval and updates through the backend.
-
-## 6. Main Modules
-
-### 6.1 Customer Module
-
-The customer module provides the following functionalities:
-
-**Registration**
-- Allows new customers to register.
-- Collects the required customer information.
-- Creates a customer account.
-
-**Login**
-- Allows registered customers to access their accounts.
-- Provides access to customer-specific pages.
-
-**Dashboard**
-- Displays customer banking information.
-- Provides navigation to available banking services.
-
-**Balance Enquiry**
-- Allows customers to check their account balance.
-
-**Deposit Money**
-- Allows customers to deposit money into their accounts.
-- Updates the account balance.
-
-**Withdraw Money**
-- Allows customers to withdraw money from their accounts.
-- Updates the account balance according to the withdrawal.
-
-**Transaction History**
-- Displays previous banking transactions.
-- Helps customers review their account activities.
-
-**Profile Management**
-- Allows customers to view their profile.
-- Supports updating customer details.
-
-### 6.2 Admin Module
-
-The admin module provides administrative functionalities:
-
-**Admin Login**
-- Provides access to the admin dashboard.
-
-**Customer Management**
-- Displays the list of registered customers.
-- Allows the administrator to view customer records.
-
-**Customer Search**
-- Supports searching for customers using their account number.
-
-**View Customer Details**
-- Displays the selected customer's information.
-
-**Update Customer Details**
-- Allows the administrator to modify customer information.
-
-**Account Status Management**
-- Allows the administrator to activate or deactivate customer accounts.
-
-## 7. Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| React.js | Frontend development |
-| JavaScript | Frontend functionality |
-| HTML5 | Page structure |
-| CSS3 | Styling and layout |
-| Bootstrap | UI components and responsive design |
-| Axios | HTTP communication |
-| Java | Backend programming |
-| Spring Boot | Backend application development |
-| Spring Data JPA | Database interaction |
-| REST APIs | Frontend-backend communication |
-| MySQL | Database management |
-| Maven | Backend dependency and build management |
-| VS Code | Frontend development |
-| Eclipse IDE | Backend development |
-
-## 8. Project Folder Structure
+## 📂 Project Structure
 
 ```text
 CITY-BANK/
@@ -172,12 +186,14 @@ CITY-BANK/
 ├── Online_Banking_Frontend/
 │   │
 │   ├── public/
+│   │
 │   ├── src/
 │   │   ├── Components/
 │   │   ├── Pages/
 │   │   ├── data/
 │   │   ├── App.jsx
-│   │   └── main.jsx
+│   │   ├── main.jsx
+│   │   └── styles.css
 │   │
 │   ├── package.json
 │   └── index.html
@@ -185,65 +201,56 @@ CITY-BANK/
 ├── Online_Banking_Application/
 │   │
 │   ├── src/
-│   │   └── main/
-│   │       ├── java/
-│   │       │   └── com/app/
-│   │       │       ├── controller/
-│   │       │       ├── model/
-│   │       │       ├── repository/
-│   │       │       └── service/
-│   │       │
-│   │       └── resources/
-│   │           └── application.properties
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── com/app/
+│   │   │   │       ├── controller/
+│   │   │   │       ├── model/
+│   │   │   │       ├── repository/
+│   │   │   │       └── service/
+│   │   │   │
+│   │   └── resources/
+│   │       └── application.properties
 │   │
-│   └── pom.xml
+│   ├── pom.xml
+│   └── mvnw.cmd
 │
 └── README.md
 ```
 
-## 9. Requirements
+---
 
-### Hardware Requirements
-- Computer or laptop
-- Minimum 4 GB RAM recommended
-- Internet connection for installing dependencies
+## ⚙️ Installation and Setup
 
-### Software Requirements
-- Windows, Linux or macOS
-- Java Development Kit (JDK)
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+Install the following software:
+
+- Java JDK
 - Node.js and npm
 - MySQL Server
-- Visual Studio Code or another suitable frontend editor
-- Eclipse IDE or another Java IDE
-- Modern web browser
+- Visual Studio Code or Eclipse IDE
 
-## 10. Installation and Execution
-
-### Step 1: Clone the Repository
-
-Open a terminal and execute:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/viniket1904/CITY-BANK.git
 ```
 
-Open the downloaded CITY-BANK folder in your code editor.
+### 2. Setup the Database
 
-### Step 2: Configure MySQL
+1. Start MySQL Server.
+2. Create a database for the application.
+3. Open the backend `application.properties` file.
+4. Configure the database URL, username, and password according to your MySQL setup.
 
-1. Start the MySQL server.
-2. Create the database required by the application.
-3. Open the backend configuration file:
-
-`Online_Banking_Application/src/main/resources/application.properties`
-
-4. Configure the database URL, username and password according to your local MySQL setup.
-
-### Step 3: Start the Backend
+### 3. Run the Backend
 
 Open a terminal inside the `Online_Banking_Application` folder.
 
-Execute:
+Run:
 
 ```bash
 .\mvnw.cmd spring-boot:run
@@ -251,13 +258,15 @@ Execute:
 
 The Spring Boot backend runs at:
 
-`http://localhost:8080`
+```text
+http://localhost:8080
+```
 
-### Step 4: Start the Frontend
+### 4. Run the Frontend
 
 Open another terminal inside the `Online_Banking_Frontend` folder.
 
-Install the dependencies:
+Install dependencies:
 
 ```bash
 npm install
@@ -269,71 +278,74 @@ Start the development server:
 npm run dev
 ```
 
-Open the local URL displayed by Vite. The default address is:
+The frontend runs at:
 
-`http://localhost:5173`
-
-**Important:** Keep the backend and frontend running in separate terminals while testing the application.
-
-## 11. Application Workflow
-
-1. The customer opens the CITY-BANK application.
-2. A new customer can register using the registration page.
-3. Registered customers can log in.
-4. After login, customers can access the dashboard.
-5. Customers can use the available banking services.
-6. Banking requests are processed by the backend.
-7. Application data is stored and managed in MySQL.
-8. The administrator logs in through the admin login page.
-9. The administrator can view, search and manage customer accounts.
-
-## 12. Advantages
-
-- Simple and user-friendly interface.
-- Centralized customer information management.
-- Convenient access to supported banking operations.
-- Separate customer and administrator modules.
-- Organized transaction history.
-- Reduced dependence on manual record management.
-- Modular frontend and backend architecture.
-- Database-backed application functionality.
-
-## 13. Future Scope
-
-The application can be enhanced with additional features in future versions, such as:
-
-- OTP-based authentication.
-- Email and SMS notifications.
-- Improved authentication and authorization.
-- Online fund transfers between accounts.
-- PDF account statements.
-- Loan application management.
-- Mobile application support.
-- Enhanced reporting and analytics.
-- Additional security and audit features.
-
-## 14. Conclusion
-
-CITY-BANK demonstrates the development of a web-based online banking application using modern frontend and backend technologies.
-
-The project combines React.js, Java Spring Boot and MySQL to provide customer banking functionalities and administrative customer management.
-
-It provides practical experience in frontend development, backend programming, REST API integration, database management and full-stack application development.
-
-## 15. Developer Information
-
-**Developer:** Viniket Vilas Pawar
-
-**Department:** Computer Science and Engineering
-
-**Project Name:** CITY-BANK – Online Banking Application
-
-## 16. GitHub Repository
-
-Source code and project files:
-
-https://github.com/viniket1904/CITY-BANK
+```text
+http://localhost:5173
+```
 
 ---
 
-**CITY-BANK – Simplifying Banking Through Technology.**
+## 🔄 Application Workflow
+
+1. Users visit the public CITY-BANK dashboard.
+2. Users can view bank information and the total registered customer count.
+3. New customers can register for an account.
+4. Registered customers can log in.
+5. Customers can access their dashboard and banking services.
+6. Customers can check their balance, deposit money, withdraw money, and view transaction history.
+7. Administrators can log in through the Admin section.
+8. Administrators can view, search, and manage customer accounts.
+9. Administrators can update customer information and account status.
+
+---
+
+## 🌟 Advantages
+
+- Easy-to-use online banking interface.
+- Reduces the need for branch visits for basic banking activities.
+- Centralized customer management.
+- Separate customer and administrator functionalities.
+- Convenient access to account information.
+- Responsive and organized user interface.
+- Database-backed application.
+
+---
+
+## 🚀 Future Scope
+
+- Integration of online payment gateways.
+- OTP-based authentication.
+- Email and SMS notifications.
+- Improved account security.
+- Mobile application development.
+- Loan management functionality.
+- Fund transfer between bank accounts.
+- Downloadable account statements.
+- Deployment to a cloud hosting platform.
+
+---
+
+## 🎓 Conclusion
+
+CITY-BANK is an Online Banking Application designed to simplify basic banking activities through a web-based platform.
+
+The project provides separate interfaces for public users, customers, and administrators. Customers can access essential banking services, while administrators can manage customer accounts through the Admin Dashboard.
+
+By using React.js, Java Spring Boot, and MySQL, the application demonstrates the implementation of a full-stack web application with frontend development, backend processing, REST API communication, and database integration.
+
+---
+
+## 👨‍💻 Developer
+
+**Viniket Vilas Pawar**
+
+Computer Science and Engineering
+
+GitHub: [viniket1904](https://github.com/viniket1904)
+
+Project Repository: [CITY-BANK](https://github.com/viniket1904/CITY-BANK)
+
+---
+
+⭐ If you find this project useful, feel free to explore the repository.
