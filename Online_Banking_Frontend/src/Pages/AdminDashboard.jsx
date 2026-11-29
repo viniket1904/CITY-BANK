@@ -61,6 +61,17 @@ export default function AdminDashboard() {
             String(customer.status || '').toUpperCase() === 'INACTIVE'
     )
 
+    const totalMoney = customers.reduce(
+        (total, customer) => total + Number(customer.balance || 0),
+        0
+    )
+
+    const formattedTotalMoney = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 2
+    }).format(totalMoney)
+
     const searchCustomer = async (e) => {
 
         e.preventDefault()
@@ -193,6 +204,14 @@ export default function AdminDashboard() {
                     <div className="admin-stat-icon">⊘</div>
                     <p>Inactive Customers</p>
                     <h2>{inactiveCustomers.length}</h2>
+                </div>
+
+                <div className="admin-stat-card">
+                    <div className="admin-stat-icon">₹</div>
+                    <p>Total Money in Bank</p>
+                    <h2 style={{ fontSize: '24px' }}>
+                        {formattedTotalMoney}
+                    </h2>
                 </div>
 
             </div>
@@ -388,7 +407,7 @@ export default function AdminDashboard() {
 
                 .admin-stats-grid {
                     display: grid;
-                    grid-template-columns: repeat(3, 1fr);
+                    grid-template-columns: repeat(4, 1fr);
                     gap: 18px;
                 }
 
