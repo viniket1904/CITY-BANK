@@ -18,7 +18,6 @@ export default function AdminLogin() {
     const submit = async (e) => {
 
         e.preventDefault()
-
         setErr('')
 
         if (!u.trim() || !p) {
@@ -30,10 +29,6 @@ export default function AdminLogin() {
 
             setLoading(true)
 
-            // JSON SERVER URL
-            // Admin login was checked directly in React.
-
-            // SQL SERVER URL
             const response = await axios.get(
                 'http://localhost:8080/adminLogin',
                 {
@@ -62,7 +57,6 @@ export default function AdminLogin() {
         } catch (error) {
 
             console.log(error)
-
             setErr('Admin login failed. Please try again.')
 
         } finally {
@@ -131,19 +125,17 @@ export default function AdminLogin() {
                         disabled={loading}
                     >
                         {loading ? 'Please wait...' : 'Continue to admin'}
+                     
                     </button>
+                    <div className="demo-hint text-center mt-3">
+    <strong>Admin Login</strong>
+    <br />
+    Username: admin
+    <br />
+    Password: admin123
+</div>
 
                 </form>
-
-                <div className="demo-hint">
-
-                    <strong>Demo admin</strong>
-
-                    <br />
-
-                    Username: admin &nbsp; | &nbsp; Password: admin123
-
-                </div>
 
             </div>
 

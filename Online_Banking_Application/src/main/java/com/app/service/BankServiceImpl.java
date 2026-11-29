@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import com.app.model.Account;
@@ -19,6 +20,13 @@ public class BankServiceImpl implements BankService {
 
     @Autowired
     private BankRepository bankRepository;
+
+    // Admin credentials from application.properties
+    @Value("${bank.admin.username}")
+    private String adminUsername;
+
+    @Value("${bank.admin.password}")
+    private String adminPassword;
 
     // Validate customer details
     private void validateAccount(Account account, boolean newAccount) {
@@ -239,10 +247,12 @@ public class BankServiceImpl implements BankService {
         return null;
     }
 
+    // Admin login using credentials from application.properties
     @Override
     public boolean adminLogin(String username, String password) {
 
-        return "admin".equals(username) && "admin123".equals(password);
+        return adminUsername.equals(username)
+                && adminPassword.equals(password);
     }
 
     @Override
