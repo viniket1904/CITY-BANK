@@ -98,7 +98,7 @@ export default function Dashboard() {
 
     }, [loggedInAccount?.accno])
 
-    // Dashboard access page for customers who are not logged in
+    // PUBLIC DASHBOARD FOR CUSTOMERS WHO ARE NOT LOGGED IN
 
     if (!loggedInAccount) {
 
@@ -111,111 +111,178 @@ export default function Dashboard() {
                     label="Back to Home"
                 />
 
-                <div className="dashboard-access">
+                <div className="public-dashboard">
 
-                   <div className="access-icon">
-    <svg
-        viewBox="0 0 24 24"
-        width="40"
-        height="40"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-    >
-        <path d="M3 9h18L12 3 3 9Z" />
-        <path d="M4 10v9M8 10v9M16 10v9M20 10v9" />
-        <path d="M2 21h20M3 19h18" />
-    </svg>
-</div>
-                    <div className="eyebrow">
-                        CUSTOMER BANKING
-                    </div>
+                    <div className="public-hero">
 
-                    <h1>
-                        Welcome to Your Dashboard
-                    </h1>
-
-                    <p className="access-description">
-                        Your banking space is just one step away.
-                        Please log in to securely access your account,
-                        check your balance and manage your transactions.
-                    </p>
-
-                    <div className="access-features">
-
-                        <div>
-                            <i className="bi bi-person-circle"></i>
-                            <span>Account Profile</span>
+                        <div className="public-bank-icon">
+                            <i className="bi bi-bank"></i>
                         </div>
 
-                        <div>
-                            <i className="bi bi-wallet2"></i>
-                            <span>Balance Overview</span>
+                        <div className="eyebrow">
+                            WELCOME TO CITY BANK
                         </div>
 
-                        <div>
-                            <i className="bi bi-arrow-left-right"></i>
-                            <span>Transactions</span>
+                        <h1>
+                            Your Banking, Made Simple.
+                        </h1>
+
+                        <p>
+                            Experience convenient banking with CITY BANK.
+                            Manage your money, access banking services
+                            and stay connected with your finances.
+                        </p>
+
+                        <div className="public-buttons">
+
+                            <Link
+                                to="/login"
+                                className="public-login-btn"
+                            >
+                                Customer Login →
+                            </Link>
+
+                            <Link
+                                to="/register"
+                                className="public-register-btn"
+                            >
+                                Open an Account
+                            </Link>
+
                         </div>
 
                     </div>
 
-                    <Link
-                        to="/login"
-                        className="access-login-btn"
-                    >
-                        Login to Dashboard
-                        <span>→</span>
-                    </Link>
+                    <div className="public-services-section">
 
-                    <p className="access-register">
-                        Don't have an account?
-                        {' '}
-                        <Link to="/register">
-                            Create an account
+                        <div className="eyebrow">
+                            WHAT WE OFFER
+                        </div>
+
+                        <h2>Explore Our Banking Services</h2>
+
+                        <p className="public-section-description">
+                            Everything you need for your everyday banking.
+                        </p>
+
+                        <div className="public-services-grid">
+
+                            <div className="public-service-card">
+
+                                <div className="public-service-icon">
+                                    <i className="bi bi-wallet2"></i>
+                                </div>
+
+                                <h4>Savings Account</h4>
+
+                                <p>
+                                    Manage your savings and keep your
+                                    money organized.
+                                </p>
+
+                            </div>
+
+                            <div className="public-service-card">
+
+                                <div className="public-service-icon">
+                                    <i className="bi bi-building"></i>
+                                </div>
+
+                                <h4>Current Account</h4>
+
+                                <p>
+                                    Banking services designed for
+                                    everyday business needs.
+                                </p>
+
+                            </div>
+
+                            <div className="public-service-card">
+
+                                <div className="public-service-icon">
+                                    <i className="bi bi-arrow-left-right"></i>
+                                </div>
+
+                                <h4>Money Transfers</h4>
+
+                                <p>
+                                    Access convenient money transfer
+                                    services through your account.
+                                </p>
+
+                            </div>
+
+                            <div className="public-service-card">
+
+                                <div className="public-service-icon">
+                                    <i className="bi bi-shield-check"></i>
+                                </div>
+
+                                <h4>Secure Banking</h4>
+
+                                <p>
+                                    Access your personal banking
+                                    information through secure login.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div className="public-bottom-card">
+
+                        <div>
+                            <h3>Ready to get started?</h3>
+
+                            <p>
+                                Create your CITY BANK account or log in
+                                to access your banking services.
+                            </p>
+                        </div>
+
+                        <Link
+                            to="/register"
+                            className="public-login-btn"
+                        >
+                            Get Started →
                         </Link>
-                    </p>
 
-                    <div className="access-security">
-                        <i className="bi bi-shield-check"></i>
-                        Your banking information is protected.
                     </div>
 
                 </div>
 
                 <style>{`
 
-                    .dashboard-access {
-                        max-width: 720px;
-                        margin: 20px auto 60px;
-                        padding: 55px 35px;
-                        text-align: center;
-                        background: var(--card, #ffffff);
-                        border: 1px solid rgba(198, 164, 92, 0.35);
-                        border-radius: 20px;
-                        box-shadow: 0 12px 35px rgba(16, 28, 53, 0.08);
+                    .public-dashboard {
+                        padding: 15px 0 45px;
                     }
 
-                    .access-icon {
-                        width: 78px;
-                        height: 78px;
-                        margin: 0 auto 22px;
+                    .public-hero {
+                        text-align: center;
+                        padding: 55px 25px;
+                        margin: 15px 0 35px;
+                        background: #FFFFFF;
+                        border: 1px solid #E6D9BC;
+                        border-radius: 18px;
+                        box-shadow: 0 8px 25px rgba(16,28,53,.05);
+                    }
+
+                    .public-bank-icon {
+                        width: 75px;
+                        height: 75px;
                         display: flex;
                         align-items: center;
                         justify-content: center;
-                        border-radius: 22px;
+                        margin: 0 auto 22px;
                         background: #101C35;
                         color: #C6A45C;
+                        border-radius: 20px;
                         font-size: 34px;
                     }
 
-                    .access-icon i {
-                        line-height: 1;
-                    }
-
-                    .dashboard-access .eyebrow {
+                    .public-dashboard .eyebrow {
                         color: #A88743;
                         font-size: 12px;
                         font-weight: 800;
@@ -223,132 +290,210 @@ export default function Dashboard() {
                         margin-bottom: 12px;
                     }
 
-                    .dashboard-access h1 {
-                        color: var(--ink, #182238);
-                        font-size: clamp(25px, 4vw, 35px);
+                    .public-hero h1 {
+                        color: #101C35;
+                        font-size: clamp(28px, 4vw, 42px);
                         font-weight: 800;
                         margin-bottom: 15px;
                     }
 
-                    .access-description {
-                        max-width: 540px;
+                    .public-hero > p {
+                        max-width: 620px;
                         margin: 0 auto;
-                        color: var(--muted, #69758a);
-                        font-size: 15px;
+                        color: #687386;
                         line-height: 1.8;
+                        font-size: 15px;
                     }
 
-                    .access-features {
+                    .public-buttons {
                         display: flex;
                         justify-content: center;
                         flex-wrap: wrap;
-                        gap: 12px;
-                        margin: 30px 0;
+                        gap: 13px;
+                        margin-top: 28px;
                     }
 
-                    .access-features div {
-                        display: flex;
-                        align-items: center;
-                        gap: 8px;
-                        padding: 12px 15px;
-                        border-radius: 10px;
-                        background: var(--page-bg, #F5F2EA);
-                        color: var(--ink, #182238);
-                        font-size: 13px;
-                        font-weight: 600;
-                    }
-
-                    .access-features i {
-                        color: #A88743;
-                        font-size: 17px;
-                    }
-
-                    .access-login-btn {
+                    .public-login-btn,
+                    .public-register-btn {
                         display: inline-flex;
                         align-items: center;
                         justify-content: center;
-                        gap: 15px;
-                        min-width: 230px;
-                        padding: 14px 24px;
-                        border: 1px solid #C6A45C;
-                        border-radius: 10px;
-                        background: #101C35;
-                        color: #FFFFFF;
-                        font-size: 15px;
+                        padding: 13px 23px;
+                        border-radius: 9px;
                         font-weight: 700;
                         text-decoration: none;
-                        transition: all .25s ease;
+                        transition: .2s ease;
                     }
 
-                    .access-login-btn:hover {
+                    .public-login-btn {
+                        background: #101C35;
+                        color: #FFFFFF;
+                        border: 1px solid #C6A45C;
+                    }
+
+                    .public-login-btn:hover {
                         background: #C6A45C;
                         color: #101C35;
                         transform: translateY(-2px);
-                        box-shadow: 0 7px 16px rgba(198, 164, 92, 0.25);
                     }
 
-                    .access-register {
-                        margin-top: 22px;
-                        color: var(--muted, #69758a);
+                    .public-register-btn {
+                        background: #F3EBD9;
+                        color: #80652F;
+                        border: 1px solid #C6A45C;
+                    }
+
+                    .public-register-btn:hover {
+                        background: #E9D9B5;
+                        color: #101C35;
+                    }
+
+                    .public-services-section {
+                        text-align: center;
+                        margin-bottom: 35px;
+                    }
+
+                    .public-services-section h2 {
+                        color: #101C35;
+                        font-size: 25px;
+                        font-weight: 800;
+                        margin-bottom: 8px;
+                    }
+
+                    .public-section-description {
+                        color: #687386;
+                        margin-bottom: 25px;
+                    }
+
+                    .public-services-grid {
+                        display: grid;
+                        grid-template-columns: repeat(4, 1fr);
+                        gap: 18px;
+                        text-align: left;
+                    }
+
+                    .public-service-card {
+                        padding: 23px;
+                        background: #FFFFFF;
+                        border: 1px solid #E6D9BC;
+                        border-radius: 14px;
+                        box-shadow: 0 4px 15px rgba(16,28,53,.04);
+                        transition: .2s ease;
+                    }
+
+                    .public-service-card:hover {
+                        transform: translateY(-4px);
+                        box-shadow: 0 8px 20px rgba(16,28,53,.09);
+                    }
+
+                    .public-service-icon {
+                        width: 45px;
+                        height: 45px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: #F3EBD9;
+                        color: #80652F;
+                        border-radius: 11px;
+                        font-size: 22px;
+                        margin-bottom: 17px;
+                    }
+
+                    .public-service-card h4 {
+                        color: #101C35;
+                        font-size: 16px;
+                        font-weight: 800;
+                        margin-bottom: 9px;
+                    }
+
+                    .public-service-card p {
+                        color: #687386;
+                        font-size: 13px;
+                        line-height: 1.7;
+                        margin: 0;
+                    }
+
+                    .public-bottom-card {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 20px;
+                        padding: 25px;
+                        background: #101C35;
+                        color: #FFFFFF;
+                        border: 1px solid #C6A45C;
+                        border-radius: 14px;
+                    }
+
+                    .public-bottom-card h3 {
+                        font-size: 20px;
+                        font-weight: 800;
+                        margin-bottom: 7px;
+                    }
+
+                    .public-bottom-card p {
+                        color: #D5D9E2;
+                        margin: 0;
                         font-size: 14px;
                     }
 
-                    .access-register a {
-                        color: #A88743;
-                        font-weight: 700;
-                        text-decoration: none;
+                    [data-theme="dark"] .public-hero,
+                    [data-theme="dark"] .public-service-card {
+                        background: #151F32;
+                        border-color: #55482F;
                     }
 
-                    .access-register a:hover {
-                        text-decoration: underline;
+                    [data-theme="dark"] .public-hero h1,
+                    [data-theme="dark"] .public-services-section h2,
+                    [data-theme="dark"] .public-service-card h4 {
+                        color: #FFFFFF;
                     }
 
-                    .access-security {
-                        margin-top: 30px;
-                        padding-top: 20px;
-                        border-top: 1px solid var(--border, #e5e7eb);
-                        color: var(--muted, #69758a);
-                        font-size: 12px;
+                    [data-theme="dark"] .public-hero > p,
+                    [data-theme="dark"] .public-section-description,
+                    [data-theme="dark"] .public-service-card p {
+                        color: #B8C0CE;
                     }
 
-                    .access-security i {
-                        color: #A88743;
-                        margin-right: 6px;
+                    [data-theme="dark"] .public-service-icon {
+                        background: #263247;
+                        color: #D7B56D;
                     }
 
-                    [data-theme="dark"] .dashboard-access {
-                        border-color: #665536;
-                    }
-
-                    [data-theme="dark"] .access-icon {
-                        background: #0B1220;
-                    }
-
-                    [data-theme="dark"] .access-features div {
-                        background: #202C40;
-                    }
-
-                    [data-theme="dark"] .access-login-btn {
+                    [data-theme="dark"] .public-login-btn {
                         background: #C6A45C;
                         color: #101C35;
                     }
 
-                    [data-theme="dark"] .access-login-btn:hover {
-                        background: #E3CB96;
+                    @media (max-width: 992px) {
+
+                        .public-services-grid {
+                            grid-template-columns: repeat(2, 1fr);
+                        }
+
                     }
 
                     @media (max-width: 576px) {
 
-                        .dashboard-access {
+                        .public-hero {
                             padding: 35px 18px;
                         }
 
-                        .access-features {
+                        .public-services-grid {
+                            grid-template-columns: 1fr;
+                        }
+
+                        .public-bottom-card {
+                            align-items: flex-start;
                             flex-direction: column;
                         }
 
-                        .access-features div {
-                            justify-content: center;
+                        .public-buttons {
+                            flex-direction: column;
+                        }
+
+                        .public-buttons a {
+                            width: 100%;
                         }
 
                     }
@@ -360,7 +505,7 @@ export default function Dashboard() {
         )
     }
 
-    // Redirect if account is inactive or not found
+    // REDIRECT IF ACCOUNT IS INACTIVE OR NOT FOUND
 
     if (!loading && !account) {
         return <Navigate to="/login" replace />
@@ -368,31 +513,31 @@ export default function Dashboard() {
 
     const actions = [
         [
-            '◉',
+            'bi-person-circle',
             'My profile',
             'View and manage your details',
             '/profile'
         ],
         [
-            '₹',
+            'bi-wallet2',
             'Check balance',
             'See your available balance',
             '/balance'
         ],
         [
-            '＋',
+            'bi-plus-circle',
             'Deposit money',
             'Add funds to your account',
             '/deposit'
         ],
         [
-            '↗',
+            'bi-cash-stack',
             'Withdraw money',
             'Access your funds',
             '/withdraw'
         ],
         [
-            '▤',
+            'bi-receipt',
             'Transactions',
             'Review your recent activity',
             '/transactions'
@@ -456,7 +601,7 @@ export default function Dashboard() {
                 </div>
 
                 <div className="balance-mark">
-                    ₹
+                    <i className="bi bi-bank"></i>
                 </div>
 
             </div>
@@ -490,7 +635,7 @@ export default function Dashboard() {
                         <Link to={x[3]} className="service-card">
 
                             <span className="service-icon">
-                                {x[0]}
+                                <i className={`bi ${x[0]}`}></i>
                             </span>
 
                             <h5>{x[1]}</h5>

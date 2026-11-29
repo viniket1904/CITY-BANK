@@ -69,16 +69,16 @@ export default function Navbar({ theme, toggleTheme }) {
                             Home
                         </NavLink>
 
-                        <NavLink to="/register" className={navClass}>
-                            Register
+                        <NavLink to="/dashboard" className={navClass}>
+                            Dashboard
                         </NavLink>
 
                         <NavLink to="/login" className={navClass}>
                             Login
                         </NavLink>
 
-                        <NavLink to="/dashboard" className={navClass}>
-                            Dashboard
+                        <NavLink to="/register" className={navClass}>
+                            Register
                         </NavLink>
 
                         <NavLink
@@ -136,23 +136,23 @@ export default function Navbar({ theme, toggleTheme }) {
 
                 /* BRAND */
 
-               .navbar-brand {
-    text-decoration: none;
-    background: #FFFFFF;
-    padding: 5px 10px;
-    border-radius: 8px;
-    display: inline-flex;
-    align-items: center;
-    min-height: 48px;
-}
+                .navbar-brand {
+                    text-decoration: none;
+                    background: #FFFFFF;
+                    padding: 5px 10px;
+                    border-radius: 8px;
+                    display: inline-flex;
+                    align-items: center;
+                    min-height: 48px;
+                }
 
-.brand-logo {
-    height: 43px;
-    width: auto;
-    max-width: 180px;
-    object-fit: contain;
-    display: block;
-}
+                .brand-logo {
+                    height: 43px;
+                    width: auto;
+                    max-width: 180px;
+                    object-fit: contain;
+                    display: block;
+                }
 
                 /* NAV LINKS */
 
