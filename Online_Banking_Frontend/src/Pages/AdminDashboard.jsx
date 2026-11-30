@@ -72,6 +72,43 @@ export default function AdminDashboard() {
         maximumFractionDigits: 2
     }).format(totalMoney)
 
+    // Collect transactions from all customer accounts
+    const allTransactions = customers.flatMap(customer =>
+
+        (Array.isArray(customer.tlist) ? customer.tlist : []).map(transaction => ({
+            ...transaction,
+            customerName: customer.name,
+            accountNumber: customer.accno
+        }))
+
+    ).sort((a, b) => {
+
+        return new Date(b.traDate) - new Date(a.traDate)
+
+    })
+
+    const formatAmount = amount => {
+
+        return new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            maximumFractionDigits: 2
+        }).format(Number(amount || 0))
+
+    }
+
+    const formatDate = date => {
+
+        if (!date) return 'N/A'
+
+        const parsedDate = new Date(date)
+
+        if (isNaN(parsedDate.getTime())) return date
+
+        return parsedDate.toLocaleString('en-IN')
+
+    }
+
     const searchCustomer = async (e) => {
 
         e.preventDefault()
@@ -237,6 +274,98 @@ export default function AdminDashboard() {
                 >
                     Manage Customers →
                 </button>
+
+            </div>
+
+            {/* All Transactions Section */}
+            <div className="admin-section-heading">
+                <h3>All Transactions</h3>
+                <span className="admin-transaction-count">
+                    {allTransactions.length} Transactions
+                </span>
+            </div>
+
+            <div className="admin-transactions-card">
+
+                <div className="admin-transactions-heading">
+                    <h4>Transaction History</h4>
+                    <p>
+                        View deposits and withdrawals made by all customers.
+                    </p>
+                </div>
+
+                <div className="table-responsive">
+
+                    <table className="table admin-transactions-table">
+
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Customer Name</th>
+                                <th>Account Number</th>
+                                <th>Transaction Type</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {allTransactions.length > 0 ? (
+
+                                allTransactions.map((transaction, index) => (
+
+                                    <tr key={transaction.tid ?? index}>
+
+                                        <td>
+                                            {transaction.tid ?? 'N/A'}
+                                        </td>
+
+                                        <td>
+                                            {transaction.customerName || 'N/A'}
+                                        </td>
+
+                                        <td>
+                                            {transaction.accountNumber || 'N/A'}
+                                        </td>
+
+                                        <td>
+                                            <span className={
+                                                String(transaction.traType).toLowerCase() === 'deposit'
+                                                    ? 'admin-transaction-type deposit'
+                                                    : 'admin-transaction-type withdraw'
+                                            }>
+                                                {transaction.traType || 'N/A'}
+                                            </span>
+                                        </td>
+
+                                        <td className="admin-transaction-amount">
+                                            {formatAmount(transaction.traAmount)}
+                                        </td>
+
+                                        <td>
+                                            {formatDate(transaction.traDate)}
+                                        </td>
+
+                                    </tr>
+
+                                ))
+
+                            ) : (
+
+                                <tr>
+                                    <td colSpan="6" className="admin-no-transactions">
+                                        No transactions found.
+                                    </td>
+                                </tr>
+
+                            )}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
 
             </div>
 
@@ -446,7 +575,8 @@ export default function AdminDashboard() {
                 }
 
                 .admin-action-card,
-                .admin-search-card {
+                .admin-search-card,
+                .admin-transactions-card {
                     background: #FFFFFF;
                     border: 1px solid #E6D9BC;
                     border-radius: 14px;
@@ -463,7 +593,8 @@ export default function AdminDashboard() {
                 }
 
                 .admin-action-card h4,
-                .admin-search-card h4 {
+                .admin-search-card h4,
+                .admin-transactions-heading h4 {
                     font-size: 18px;
                     font-weight: 800;
                     color: #101C35;
@@ -471,7 +602,8 @@ export default function AdminDashboard() {
                 }
 
                 .admin-action-card p,
-                .admin-search-card p {
+                .admin-search-card p,
+                .admin-transactions-heading p {
                     color: #687386;
                     margin: 0;
                 }
@@ -496,6 +628,69 @@ export default function AdminDashboard() {
                 .admin-primary-button:disabled {
                     opacity: .6;
                     cursor: not-allowed;
+                }
+
+                .admin-transaction-count {
+                    background: #F3EBD9;
+                    color: #80652F;
+                    border: 1px solid #C6A45C;
+                    border-radius: 8px;
+                    padding: 7px 12px;
+                    font-size: 13px;
+                    font-weight: 700;
+                }
+
+                .admin-transactions-heading {
+                    margin-bottom: 20px;
+                }
+
+                .admin-transactions-table {
+                    margin-bottom: 0;
+                    min-width: 750px;
+                    vertical-align: middle;
+                }
+
+                .admin-transactions-table thead th {
+                    background: #101C35;
+                    color: #FFFFFF;
+                    padding: 14px;
+                    white-space: nowrap;
+                    font-size: 13px;
+                }
+
+                .admin-transactions-table tbody td {
+                    padding: 14px;
+                    color: #101C35;
+                    border-color: #E6D9BC;
+                    font-size: 14px;
+                }
+
+                .admin-transaction-type {
+                    display: inline-block;
+                    padding: 5px 10px;
+                    border-radius: 6px;
+                    font-size: 12px;
+                    font-weight: 700;
+                }
+
+                .admin-transaction-type.deposit {
+                    background: #E2F4E9;
+                    color: #197044;
+                }
+
+                .admin-transaction-type.withdraw {
+                    background: #FCE8E8;
+                    color: #B42318;
+                }
+
+                .admin-transaction-amount {
+                    font-weight: 800;
+                }
+
+                .admin-no-transactions {
+                    text-align: center;
+                    padding: 30px !important;
+                    color: #687386 !important;
                 }
 
                 .admin-search-form {
@@ -550,20 +745,23 @@ export default function AdminDashboard() {
 
                 [data-theme="dark"] .admin-stat-card,
                 [data-theme="dark"] .admin-action-card,
-                [data-theme="dark"] .admin-search-card {
+                [data-theme="dark"] .admin-search-card,
+                [data-theme="dark"] .admin-transactions-card {
                     background: #151F32;
                     border-color: #55482F;
                 }
 
                 [data-theme="dark"] .admin-stat-card h2,
                 [data-theme="dark"] .admin-action-card h4,
-                [data-theme="dark"] .admin-search-card h4 {
+                [data-theme="dark"] .admin-search-card h4,
+                [data-theme="dark"] .admin-transactions-heading h4 {
                     color: #FFFFFF;
                 }
 
                 [data-theme="dark"] .admin-stat-card p,
                 [data-theme="dark"] .admin-action-card p,
-                [data-theme="dark"] .admin-search-card p {
+                [data-theme="dark"] .admin-search-card p,
+                [data-theme="dark"] .admin-transactions-heading p {
                     color: #B8C0CE;
                 }
 
@@ -574,6 +772,16 @@ export default function AdminDashboard() {
 
                 [data-theme="dark"] .admin-result-grid strong {
                     color: #FFFFFF;
+                }
+
+                [data-theme="dark"] .admin-transactions-table tbody td {
+                    background: #202B3E;
+                    color: #FFFFFF;
+                    border-color: #55482F;
+                }
+
+                [data-theme="dark"] .admin-no-transactions {
+                    color: #B8C0CE !important;
                 }
 
                 @media (max-width: 768px) {
